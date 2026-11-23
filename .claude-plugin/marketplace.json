@@ -1,0 +1,19 @@
+{
+  "name": "sdelmart-kit",
+  "owner": { "name": "sdelmart" },
+  "metadata": {
+    "description": "Agents et skills Claude Code de sdelmart : cadrage de projets et studio de jeux Godot 4."
+  },
+  "plugins": [
+    {
+      "name": "projets",
+      "source": "./plugins/projets",
+      "description": "Pour tous les projets : cadrage par questions, initialisation de dépôt, revue de code, documentation, commits en français."
+    },
+    {
+      "name": "godot-studio",
+      "source": "./plugins/godot-studio",
+      "description": "Studio de jeux Godot 4 : architecture, développement GDScript, game design, contrôles tactile/manette/clavier, optimisation mobile, tests, traduction FR/EN, licences d'assets, publication Steam et Google Play."
+    }
+  ]
+}

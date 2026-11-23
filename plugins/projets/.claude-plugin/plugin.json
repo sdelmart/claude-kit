@@ -1,0 +1,6 @@
+{
+  "name": "projets",
+  "version": "1.0.0",
+  "description": "Pour tous les projets : cadrage par questions, initialisation de dépôt, revue de code, documentation, commits en français.",
+  "author": { "name": "sdelmart" }
+}
