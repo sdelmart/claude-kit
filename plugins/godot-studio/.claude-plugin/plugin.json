@@ -1,6 +1,6 @@
 {
   "name": "godot-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Studio de jeux Godot 4 : architecture, GDScript, game design, contrôles multi-périphériques, optimisation mobile, tests, traduction FR/EN, licences d'assets, publication.",
   "author": { "name": "sdelmart" }
 }

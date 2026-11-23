@@ -14,6 +14,6 @@ description: Initialiser un dépôt Git propre pour un nouveau projet (gitignore
 4. **`README.md`** : une phrase qui dit ce qu'est le projet, les plateformes, et comment démarrer.
 5. **`CLAUDE.md`** : langue de réponse, documents à lire en premier, conventions de code, règles à ne jamais enfreindre (secrets, licences). Court et concret.
 6. **`CREDITS.md`** si le projet utilise des assets externes : tableau asset / fichier / auteur / source / licence.
-7. **`docs/BRIEF.md`** : produit par le skill `projets:cadrage-projet`.
+7. **`docs/BRIEF.md`** : produit par le skill `cadrage-projet`.
 8. **Activer ce kit** dans le projet : `.claude/settings.json` avec la marketplace `sdelmart-kit` et les plugins utiles (voir le README de claude-kit).
 9. Commit initial en français, puis push.

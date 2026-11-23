@@ -50,23 +50,18 @@ Dans Claude Code :
 /plugin install godot-studio@sdelmart-kit
 ```
 
-### Pour un projet précis (aussi dans les sessions cloud)
+### Pour un projet précis (indispensable pour les sessions cloud)
 
-Ajoutez dans le dépôt du projet un fichier `.claude/settings.json` :
-```json
-{
-  "extraKnownMarketplaces": {
-    "sdelmart-kit": {
-      "source": { "source": "github", "repo": "sdelmart/claude-kit" }
-    }
-  },
-  "enabledPlugins": {
-    "projets@sdelmart-kit": true,
-    "godot-studio@sdelmart-kit": true
-  }
-}
+Les sessions cloud de Claude Code chargent les agents et skills **du dépôt** (`.claude/agents/`, `.claude/skills/`), mais n'installent pas les plugins d'une marketplace externe. Copiez-les donc dans le projet :
+
+```bash
+git clone https://github.com/sdelmart/claude-kit.git ~/claude-kit
 ```
-Pour un projet qui n'est pas un jeu Godot, n'activez que `projets`.
+```bash
+~/claude-kit/scripts/installer-dans-projet.sh ~/chemin/du/projet projets godot-studio
+```
+
+Pour un projet qui n'est pas un jeu Godot, n'indiquez que `projets`. Le fichier `.claude/KIT_VERSION` du projet indique la version copiée. Relancez le script après une mise à jour du kit.
 
 ### Mettre à jour
 
