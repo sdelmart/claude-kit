@@ -34,8 +34,8 @@ docs/                BRIEF, GDD, ARCHITECTURE
 - Rien de coûteux dans `_process` / `_physics_process` : pas de `get_node`, `find_child`, chargement ou allocation à chaque image. Mettre en cache.
 - `preload` pour les petites ressources connues, `ResourceLoader.load_threaded_request` pour les grosses.
 - Désactiver le traitement des nœuds hors de vue (`process_mode`, `VisibleOnScreenNotifier3D`).
-- Toujours penser au rendu **Mobile** (voir `godot-studio:rendu-pc-mobile`).
+- Toujours penser au rendu **Mobile** (voir `rendu-pc-mobile`).
 
 ## Règles du jeu
-- Aucun texte affiché en dur : `tr("CLE")` (voir `godot-studio:localisation-fr-en`).
-- Chaque action fonctionne au tactile, à la manette et au clavier/souris (voir `godot-studio:controles-multi`).
+- Aucun texte affiché en dur : `tr("CLE")` (voir `localisation-fr-en`).
+- Chaque action fonctionne au tactile, à la manette et au clavier/souris (voir `controles-multi`).

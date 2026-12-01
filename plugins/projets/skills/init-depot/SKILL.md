@@ -16,6 +16,6 @@ description: Initialiser un dépôt Git propre pour un nouveau projet (gitignore
    - **Questions de contexte** : avant chaque tâche importante (nouveau système, niveau, écran), poser 1 à 2 séries de cartes (résultat attendu, cas limites, critères de validation, ce qu'il ne faut pas toucher) et noter les décisions dans `docs/`.
    - **Économie de tokens** : grep avant de lire, extraits plutôt que fichiers entiers, sorties de commandes tronquées, pas de sous-agent pour une tâche courte, ne pas relire tout le projet.
 6. **`CREDITS.md`** si le projet utilise des assets externes : tableau asset / fichier / auteur / source / licence.
-7. **`docs/BRIEF.md`** : produit par le skill `projets:cadrage-projet`.
+7. **`docs/BRIEF.md`** : produit par le skill `cadrage-projet`.
 8. **Activer ce kit** dans le projet : `.claude/settings.json` avec la marketplace `sdelmart-kit` et les plugins utiles (voir le README de claude-kit).
 9. Commit initial en français, puis push.
