@@ -17,6 +17,9 @@ But : ne rien coder avant d'avoir des décisions claires et écrites.
    - **Contenu** : histoire, univers, données, assets et leurs licences.
    - **Expérience** : contrôles, accessibilité, langues.
    - **Organisation** : temps disponible, niveau du développeur, dépôts, sauvegarde.
+   - **Façon de travailler** : autonomie de l'agent, quand s'arrêter pour valider, quand fusionner, budget de tokens et modèle à utiliser, appareils de test, ce que « terminé » veut dire.
+   - **Références** : jeux, applis ou sites précis, avec ce qu'il faut en reprendre et ce qui déplaît.
+   - **Niveau de qualité attendu** : prototype, version jouable, version commerciale.
 3. **Poser les questions avec l'outil de cartes** (AskUserQuestion) :
    - 4 questions maximum par série, 2 à 4 options chacune.
    - L'option recommandée en premier, avec « (Recommandé) » dans le libellé.
@@ -26,8 +29,14 @@ But : ne rien coder avant d'avoir des décisions claires et écrites.
 4. **Ajouter les questions oubliées** que les réponses font apparaître (une décision en entraîne souvent d'autres).
 5. **Écrire le résultat** dans `docs/BRIEF.md` (ou compléter le GDD/la spec) : décisions prises, questions restantes, étapes de travail. Puis le faire valider.
 
+## Avant chaque tâche importante
+
+Avant un nouveau système, un niveau ou un écran, poser 1 à 2 séries de cartes pour fixer : le résultat attendu, les cas limites, les critères de validation et ce qu'il ne faut pas toucher.
+
 ## Règles
 
+- **Principe : mieux vaut trois séries de questions de trop qu'une tâche refaite.** Ne pas se retenir de poser une question utile.
+- **Noter chaque décision** dans les documents du projet (`CLAUDE.md`, `docs/BRIEF.md`, GDD…), pour qu'aucun agent n'ait à la redemander ni à relire tout le projet.
 - Recommander une option quand il y a un choix raisonnable par défaut, en une phrase de justification.
 - Signaler les choix coûteux (multijoueur, monde ouvert, beaucoup de contenu) et proposer une version plus petite pour commencer.
 - Signaler les points juridiques : licences d'assets, marques réelles, classification d'âge, données personnelles.

@@ -12,7 +12,9 @@ description: Initialiser un dépôt Git propre pour un nouveau projet (gitignore
    - Git LFS pour les fichiers lourds dès qu'il y a des médias : images, modèles 3D, audio, vidéo, polices, archives (`*.png filter=lfs diff=lfs merge=lfs -text`, etc.).
    - Rappeler à l'utilisateur d'installer Git LFS sur sa machine (`brew install git-lfs`, `sudo apt install git-lfs`, ou inclus dans Git for Windows) puis `git lfs install`.
 4. **`README.md`** : une phrase qui dit ce qu'est le projet, les plateformes, et comment démarrer.
-5. **`CLAUDE.md`** : langue de réponse, documents à lire en premier, conventions de code, règles à ne jamais enfreindre (secrets, licences). Court et concret.
+5. **`CLAUDE.md`** : langue de réponse, documents à lire en premier, conventions de code, règles à ne jamais enfreindre (secrets, licences). Court et concret. Il contient d'office deux sections :
+   - **Questions de contexte** : avant chaque tâche importante (nouveau système, niveau, écran), poser 1 à 2 séries de cartes (résultat attendu, cas limites, critères de validation, ce qu'il ne faut pas toucher) et noter les décisions dans `docs/`.
+   - **Économie de tokens** : grep avant de lire, extraits plutôt que fichiers entiers, sorties de commandes tronquées, pas de sous-agent pour une tâche courte, ne pas relire tout le projet.
 6. **`CREDITS.md`** si le projet utilise des assets externes : tableau asset / fichier / auteur / source / licence.
 7. **`docs/BRIEF.md`** : produit par le skill `projets:cadrage-projet`.
 8. **Activer ce kit** dans le projet : `.claude/settings.json` avec la marketplace `sdelmart-kit` et les plugins utiles (voir le README de claude-kit).
