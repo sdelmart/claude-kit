@@ -63,6 +63,14 @@ git clone https://github.com/sdelmart/claude-kit.git ~/claude-kit
 
 Pour un projet qui n'est pas un jeu Godot, n'indiquez que `projets`. Le fichier `.claude/KIT_VERSION` du projet indique la version copiée. Relancez le script après une mise à jour du kit.
 
+### Bilan des tokens (agent `comptable-tokens`)
+
+À la fin d'un projet ou d'un jalon, demandez « fais le bilan des tokens ». L'agent lance `tools/bilan_tokens.py` (copié dans le projet par `installer-dans-projet.sh`), qui lit les journaux de la conversation et de ses agents et donne :
+- les tokens **mesurés** (bruts, et pondérés selon les prix de l'API : plus proche du quota consommé) ;
+- une **estimation** de ce qu'aurait coûté la conversation sans agents et sans le mode économique.
+
+Pour l'estimation « sans mode économique », notez dans le `CLAUDE.md` du projet la date d'activation : `Mode économique activé le AAAA-MM-JJTHH:MM:SS+00:00`. Les journaux sont ceux de la machine où tourne la session : dans une session cloud, faites le bilan dans la session elle-même.
+
 ### Mettre à jour
 
 ```

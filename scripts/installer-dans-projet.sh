@@ -29,4 +29,8 @@ for plugin in "${PLUGINS[@]}"; do
   echo "$plugin $version" 
 done | tee "$PROJET/.claude/KIT_VERSION"
 
-echo "Copié dans $PROJET/.claude/ (agents et skills). Pensez à committer."
+# Outils communs : le bilan des tokens (agent comptable-tokens) sert dans tous les projets.
+mkdir -p "$PROJET/tools"
+cp "$KIT/tools/bilan_tokens.py" "$PROJET/tools/bilan_tokens.py"
+
+echo "Copié dans $PROJET/.claude/ (agents et skills) et $PROJET/tools/bilan_tokens.py. Pensez à committer."

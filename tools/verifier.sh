@@ -20,7 +20,7 @@ grep -E "SCRIPT ERROR|Parse Error|ERROR:" /tmp/verifier_import.log | grep -v "no
 
 if [[ "${1:-}" == *.gd ]]; then
 	etape "GUT : $1"
-	"$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd -gexit -gtest="res://${1#res://}" >/tmp/verifier_gut.log 2>&1 || status=1
+	"$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd -gexit -gselect="$(basename "$1")" >/tmp/verifier_gut.log 2>&1 || status=1
 else
 	if [[ "${1:-}" != "--rapide" ]]; then
 		for methode in forward_plus mobile; do
