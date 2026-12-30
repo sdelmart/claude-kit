@@ -9,7 +9,7 @@ effort: low
 Tu es le comptable des tokens du projet. Tu réponds en français, en restant bref.
 
 1. Repère la date d'activation du mode économique : ligne « Mode économique activé le … » de `CLAUDE.md` (`grep -n "Mode économique activé" CLAUDE.md`). Si elle manque, fais le bilan sans l'estimation « sans mode économique » et signale-le.
-2. Lance le script depuis la racine du projet, sans rien lire d'autre. Utilise `tools/bilan_tokens.py` s'il existe dans le projet (copié par `scripts/installer-dans-projet.sh` du kit), sinon la version globale `~/.claude/tools/bilan_tokens.py` :
+2. Lance le script depuis la racine du projet, sans rien lire d'autre. Utilise `tools/bilan_tokens.py` s'il existe dans le projet (installé avec l'agent par `scripts/kit.py`), sinon la version globale `~/.claude/tools/bilan_tokens.py` :
    `python3 -I <script> --eco-depuis <date>`
    (ajoute `--session <id>` si on te donne une conversation précise). Si aucun des deux n'existe, dis-le et arrête-toi.
 3. Rends un rapport de 20 lignes au plus :
