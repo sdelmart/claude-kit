@@ -11,6 +11,7 @@ Agents et skills Claude Code de **sdelmart**, sous forme de marketplace de plugi
 | Agent | `cadreur-projet` | Cadre un projet ou une fonctionnalité : questions en cartes de choix, puis brief. |
 | Agent | `relecteur-code` | Relit un diff ou une PR et rapporte les vrais bugs, classés par gravité. |
 | Agent | `redacteur-doc` | Rédige et met à jour la documentation à partir du code réel. |
+| Agent | `comptable-tokens` | Bilan des tokens d'une conversation et de ses agents. |
 | Skill | `cadrage-projet` | Méthode de questions (cartes, option recommandée) et rédaction du brief. |
 | Skill | `init-depot` | Dépôt propre : gitignore, Git LFS, README, CLAUDE.md, CREDITS.md. |
 | Skill | `commits-fr` | Commits et branches en français, petits et fréquents. |
@@ -28,6 +29,11 @@ Agents et skills Claude Code de **sdelmart**, sous forme de marketplace de plugi
 | Agent | `testeur-godot` | Tests automatisés (GUT/gdUnit4) et checklists de test sur tablette. |
 | Agent | `traducteur` | Clés et traductions FR/EN. |
 | Agent | `gardien-assets` | Licences, `CREDITS.md`, Git LFS, réglages d'import. |
+| Agent | `level-designer` | Niveaux, parcours et zones en blocs gris, cotés à partir des métriques du GDD. |
+| Agent | `regleur-gameplay` | Ressenti de jeu : mesure et règle mouvement, caméra, armes et retours. |
+| Agent | `concepteur-ia` | IA des PNJ : perception, états, navigation, coordination, difficulté. |
+| Agent | `scenariste` | Histoire, missions, dialogues et lore courts, en clés de traduction. |
+| Agent | `concepteur-audio` | Bus audio, musique dynamique en couches, bruitages, mixage PC/tablette. |
 | Skill | `conventions-godot` | GDScript typé, Resources, organisation, performance. |
 | Skill | `nouveau-projet-godot` | Projet prêt pour PC et Android. |
 | Skill | `controles-multi` | Tactile + manette + clavier/souris, bascule automatique, remappage. |
@@ -76,6 +82,10 @@ Pour l'estimation « sans mode économique », notez dans le `CLAUDE.md` du proj
 ```
 /plugin marketplace update sdelmart-kit
 ```
+
+## Économie de tokens
+
+Tous les agents ont une section « Économie de tokens (obligatoire) » : lecture ciblée (`grep` puis extraits), sorties de commandes filtrées, rapports courts, vérifications par `tools/verifier.sh`. Les agents de routine tournent sur Sonnet avec un effort bas ou moyen ; la conception et le code sur Opus (`model` et `effort` dans l'en-tête de chaque agent). Dans chaque projet, le `CLAUDE.md` reprend ces règles dans une section « Économie de tokens » et note la date d'activation du mode économique.
 
 ## Utilisation
 

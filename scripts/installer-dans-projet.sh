@@ -32,5 +32,11 @@ done | tee "$PROJET/.claude/KIT_VERSION"
 # Outils communs : le bilan des tokens (agent comptable-tokens) sert dans tous les projets.
 mkdir -p "$PROJET/tools"
 cp "$KIT/tools/bilan_tokens.py" "$PROJET/tools/bilan_tokens.py"
+# Vérifications à sortie courte pour les jeux Godot (sans écraser une version adaptée par le projet).
+for plugin in "${PLUGINS[@]}"; do
+  if [ "$plugin" = godot-studio ] && [ ! -f "$PROJET/tools/verifier.sh" ]; then
+    cp "$KIT/tools/verifier.sh" "$PROJET/tools/verifier.sh"
+  fi
+done
 
-echo "Copié dans $PROJET/.claude/ (agents et skills) et $PROJET/tools/bilan_tokens.py. Pensez à committer."
+echo "Copié dans $PROJET/.claude/ (agents et skills) et $PROJET/tools/ (bilan_tokens.py, verifier.sh pour Godot). Pensez à committer."
