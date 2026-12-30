@@ -16,6 +16,7 @@ Agents et skills Claude Code de **sdelmart**, sous forme de marketplace de plugi
 | Skill | `init-depot` | Dépôt propre : gitignore, Git LFS, README, CLAUDE.md, CREDITS.md. |
 | Skill | `commits-fr` | Commits et branches en français, petits et fréquents. |
 | Skill | `revue-code` | Grille de revue centrée sur les vrais bugs. |
+| Skill | `installer-kit` | Installe dans un projet seulement les éléments utiles du kit (et les modules utiles du kit commun Godot). |
 
 ### `godot-studio` : jeux Godot 4
 
@@ -56,22 +57,38 @@ Dans Claude Code :
 /plugin install godot-studio@sdelmart-kit
 ```
 
-### Pour un projet précis (indispensable pour les sessions cloud)
+### Pour un projet précis, à la carte (indispensable pour les sessions cloud)
 
-Les sessions cloud de Claude Code chargent les agents et skills **du dépôt** (`.claude/agents/`, `.claude/skills/`), mais n'installent pas les plugins d'une marketplace externe. Copiez-les donc dans le projet :
+Les sessions cloud chargent les agents et skills **du dépôt** (`.claude/agents/`, `.claude/skills/`), pas ceux d'une marketplace externe. On copie donc dans chaque projet **seulement ce qui lui sert**, d'après `catalogue.json` (genre, type de projet `tous` ⊂ `jeu` ⊂ `godot`, dépendances).
 
 ```bash
 git clone https://github.com/sdelmart/claude-kit.git ~/claude-kit
 ```
 ```bash
-~/claude-kit/scripts/installer-dans-projet.sh ~/chemin/du/projet projets godot-studio
+python3 -I ~/claude-kit/scripts/kit.py lister --type jeu
 ```
+```bash
+python3 -I ~/claude-kit/scripts/kit.py installer ~/chemin/du/projet --elements game-designer dev-godot
+```
+- `--type tous|jeu|godot` installe tout un type ; `--sans x` exclut un élément ; les dépendances (skills d'un agent, outils) suivent toutes seules.
+- Le projet reçoit `.claude/KIT.json` (liste et version). Mise à jour : `kit.py mettre-a-jour ~/chemin/du/projet`.
+- Dans Claude, le skill `installer-kit` fait tout cela avec des cartes de choix.
+- L'ancien `scripts/installer-dans-projet.sh <projet> projets godot-studio` marche toujours (tous les éléments des plugins indiqués).
 
-Pour un projet qui n'est pas un jeu Godot, n'indiquez que `projets`. Le fichier `.claude/KIT_VERSION` du projet indique la version copiée. Relancez le script après une mise à jour du kit.
+### Kit commun Godot, à la carte
+
+`scripts/copier_kit_commun.py` copie d'un jeu de référence (aujourd'hui `asile-horreur-`) vers un autre jeu seulement les modules utiles de `addons/kit_commun/`, avec leurs dépendances, d'après `addons/kit_commun/modules.json` (format dans le skill `kit-commun`). Tant que le kit n'a pas de `modules.json`, il est copié en entier.
+
+```bash
+python3 -I ~/claude-kit/scripts/copier_kit_commun.py lister ~/asile-horreur-
+```
+```bash
+python3 -I ~/claude-kit/scripts/copier_kit_commun.py copier ~/asile-horreur- ~/parkour-ville- player save
+```
 
 ### Bilan des tokens (agent `comptable-tokens`)
 
-À la fin d'un projet ou d'un jalon, demandez « fais le bilan des tokens ». L'agent lance `tools/bilan_tokens.py` (copié dans le projet par `installer-dans-projet.sh`), qui lit les journaux de la conversation et de ses agents et donne :
+À la fin d'un projet ou d'un jalon, demandez « fais le bilan des tokens ». L'agent lance `tools/bilan_tokens.py` (outil `bilan-tokens`, installé avec l'agent), qui lit les journaux de la conversation et de ses agents et donne :
 - les tokens **mesurés** (bruts, et pondérés selon les prix de l'API : plus proche du quota consommé) ;
 - une **estimation** de ce qu'aurait coûté la conversation sans agents et sans le mode économique.
 
@@ -97,4 +114,5 @@ Tous les agents ont une section « Économie de tokens (obligatoire) » : lectur
 
 - Agent : un fichier `plugins/<plugin>/agents/<nom>.md` (en-tête `name`, `description`, `tools`, `model`, puis les instructions).
 - Skill : un dossier `plugins/<plugin>/skills/<nom>/SKILL.md` (en-tête `name`, `description`, puis le contenu).
-- Augmenter `version` dans `plugins/<plugin>/.claude-plugin/plugin.json`, vérifier avec `claude plugin validate .`, puis commit et push.
+- L'ajouter dans `catalogue.json` (genre, plugin, chemin, `type_projet`, `requiert`, `suggere`).
+- Augmenter `version` dans `plugins/<plugin>/.claude-plugin/plugin.json`, vérifier avec `python3 -I scripts/kit.py verifier` et `claude plugin validate .`, puis commit et push.

@@ -1,0 +1,397 @@
+{
+  "description": "Catalogue des éléments du kit : chaque projet n'installe que ce dont il a besoin. type_projet : tous ⊂ jeu ⊂ godot (un projet godot reçoit aussi les éléments jeu et tous).",
+  "types_projet": {
+    "tous": "Tout projet (appli, site, outil, jeu).",
+    "jeu": "Tout jeu vidéo, quel que soit le moteur.",
+    "godot": "Jeu Godot 4 de la série (PC + Android)."
+  },
+  "elements": [
+    {
+      "nom": "architecte-godot",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/architecte-godot.md",
+      "type_projet": "godot",
+      "requiert": [
+        "controles-multi",
+        "conventions-godot",
+        "kit-commun",
+        "rendu-pc-mobile",
+        "verifier-sh"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "concepteur-audio",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/concepteur-audio.md",
+      "type_projet": "godot",
+      "requiert": [
+        "licences-assets"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "concepteur-ia",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/concepteur-ia.md",
+      "type_projet": "godot",
+      "requiert": [
+        "conventions-godot",
+        "tests-godot",
+        "verifier-sh"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "dev-godot",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/dev-godot.md",
+      "type_projet": "godot",
+      "requiert": [
+        "commits-fr",
+        "controles-multi",
+        "conventions-godot",
+        "kit-commun",
+        "licences-assets",
+        "localisation-fr-en",
+        "rendu-pc-mobile",
+        "tests-godot",
+        "verifier-sh"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "game-designer",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/game-designer.md",
+      "type_projet": "jeu",
+      "requiert": [
+        "cadrage-projet",
+        "gdd-jeu"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "gardien-assets",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/gardien-assets.md",
+      "type_projet": "godot",
+      "requiert": [
+        "licences-assets",
+        "verifier-sh"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "level-designer",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/level-designer.md",
+      "type_projet": "godot",
+      "requiert": [
+        "cadrage-projet",
+        "rendu-pc-mobile",
+        "verifier-sh"
+      ],
+      "suggere": [
+        "dev-godot"
+      ]
+    },
+    {
+      "nom": "optimiseur-mobile",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/optimiseur-mobile.md",
+      "type_projet": "godot",
+      "requiert": [
+        "rendu-pc-mobile",
+        "verifier-sh"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "regleur-gameplay",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/regleur-gameplay.md",
+      "type_projet": "godot",
+      "requiert": [
+        "tests-godot",
+        "verifier-sh"
+      ],
+      "suggere": [
+        "game-designer"
+      ]
+    },
+    {
+      "nom": "relecteur-godot",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/relecteur-godot.md",
+      "type_projet": "godot",
+      "requiert": [
+        "controles-multi",
+        "localisation-fr-en",
+        "rendu-pc-mobile",
+        "revue-code",
+        "verifier-sh"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "scenariste",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/scenariste.md",
+      "type_projet": "jeu",
+      "requiert": [
+        "localisation-fr-en"
+      ],
+      "suggere": [
+        "traducteur"
+      ]
+    },
+    {
+      "nom": "testeur-godot",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/testeur-godot.md",
+      "type_projet": "godot",
+      "requiert": [
+        "tests-godot",
+        "verifier-sh"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "traducteur",
+      "genre": "agent",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/agents/traducteur.md",
+      "type_projet": "godot",
+      "requiert": [
+        "localisation-fr-en"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "controles-multi",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/controles-multi",
+      "type_projet": "godot",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "conventions-godot",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/conventions-godot",
+      "type_projet": "godot",
+      "requiert": [
+        "controles-multi",
+        "localisation-fr-en",
+        "rendu-pc-mobile"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "gdd-jeu",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/gdd-jeu",
+      "type_projet": "jeu",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "kit-commun",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/kit-commun",
+      "type_projet": "godot",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "licences-assets",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/licences-assets",
+      "type_projet": "jeu",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "localisation-fr-en",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/localisation-fr-en",
+      "type_projet": "godot",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "nouveau-projet-godot",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/nouveau-projet-godot",
+      "type_projet": "godot",
+      "requiert": [
+        "controles-multi",
+        "conventions-godot",
+        "localisation-fr-en",
+        "rendu-pc-mobile"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "publication-stores",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/publication-stores",
+      "type_projet": "godot",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "rendu-pc-mobile",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/rendu-pc-mobile",
+      "type_projet": "godot",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "tests-godot",
+      "genre": "skill",
+      "plugin": "godot-studio",
+      "chemin": "plugins/godot-studio/skills/tests-godot",
+      "type_projet": "godot",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "cadreur-projet",
+      "genre": "agent",
+      "plugin": "projets",
+      "chemin": "plugins/projets/agents/cadreur-projet.md",
+      "type_projet": "tous",
+      "requiert": [
+        "cadrage-projet"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "comptable-tokens",
+      "genre": "agent",
+      "plugin": "projets",
+      "chemin": "plugins/projets/agents/comptable-tokens.md",
+      "type_projet": "tous",
+      "requiert": [
+        "bilan-tokens"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "redacteur-doc",
+      "genre": "agent",
+      "plugin": "projets",
+      "chemin": "plugins/projets/agents/redacteur-doc.md",
+      "type_projet": "tous",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "relecteur-code",
+      "genre": "agent",
+      "plugin": "projets",
+      "chemin": "plugins/projets/agents/relecteur-code.md",
+      "type_projet": "tous",
+      "requiert": [
+        "revue-code"
+      ],
+      "suggere": [
+        "conventions-godot"
+      ]
+    },
+    {
+      "nom": "cadrage-projet",
+      "genre": "skill",
+      "plugin": "projets",
+      "chemin": "plugins/projets/skills/cadrage-projet",
+      "type_projet": "tous",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "commits-fr",
+      "genre": "skill",
+      "plugin": "projets",
+      "chemin": "plugins/projets/skills/commits-fr",
+      "type_projet": "tous",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "init-depot",
+      "genre": "skill",
+      "plugin": "projets",
+      "chemin": "plugins/projets/skills/init-depot",
+      "type_projet": "tous",
+      "requiert": [
+        "cadrage-projet"
+      ],
+      "suggere": []
+    },
+    {
+      "nom": "installer-kit",
+      "genre": "skill",
+      "plugin": "projets",
+      "chemin": "plugins/projets/skills/installer-kit",
+      "type_projet": "tous",
+      "requiert": [],
+      "suggere": [
+        "kit-commun"
+      ]
+    },
+    {
+      "nom": "revue-code",
+      "genre": "skill",
+      "plugin": "projets",
+      "chemin": "plugins/projets/skills/revue-code",
+      "type_projet": "tous",
+      "requiert": [],
+      "suggere": []
+    },
+    {
+      "nom": "bilan-tokens",
+      "genre": "outil",
+      "plugin": "projets",
+      "chemin": "tools/bilan_tokens.py",
+      "type_projet": "tous",
+      "requiert": [],
+      "suggere": [],
+      "description": "Script du bilan des tokens (utilisé par comptable-tokens)."
+    },
+    {
+      "nom": "verifier-sh",
+      "genre": "outil",
+      "plugin": "godot-studio",
+      "chemin": "tools/verifier.sh",
+      "type_projet": "godot",
+      "requiert": [],
+      "suggere": [],
+      "description": "Vérifications Godot à sortie courte (import, lancement Forward+ et Mobile, GUT, traductions).",
+      "ne_pas_ecraser": true
+    }
+  ]
+}
