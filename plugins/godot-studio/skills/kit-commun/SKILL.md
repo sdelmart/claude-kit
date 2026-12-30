@@ -20,10 +20,28 @@ description: Créer, faire évoluer et synchroniser addons/kit_commun/, l'ensemb
 - Un fichier `addons/kit_commun/VERSION` (ex. `1.2.0`) et `addons/kit_commun/CHANGELOG.md`.
 - Le kit de référence vit dans le **premier jeu** de la série (`asile-horreur-`) tant qu'il n'a pas son propre dépôt.
 
+## Modules à la carte
+Chaque jeu ne prend que les modules dont il a besoin. Le kit les décrit dans `addons/kit_commun/modules.json` :
+```json
+{
+  "toujours": ["plugin.cfg", "kit_commun_plugin.gd", "VERSION", "CHANGELOG.md", "README.md", "modules.json"],
+  "modules": {
+    "socle":  {"obligatoire": true, "description": "…", "chemins": ["core", "settings", "localization"], "autoloads": ["Settings"], "requiert": []},
+    "player": {"description": "…", "chemins": ["player", "tests/player"], "autoloads": [], "requiert": ["socle", "input"]}
+  }
+}
+```
+Règles pour qu'un module soit vraiment détachable :
+- **Dépendances déclarées** : un module n'utilise que les classes des modules de son `requiert`. Le reste passe par des groupes, des signaux ou `has_method` (points d'accroche sans dépendance).
+- **Autoloads par module** : le plugin n'enregistre que les autoloads des modules présents (il lit `modules.json` ou teste l'existence du script).
+- **Tests par module** : `tests/<module>/`, copiés avec lui ; aucun test ne charge un module absent.
+- **Un test de contrôle** vérifie que chaque `requiert` est respecté (aucune référence à une classe d'un module non déclaré).
+- Un nouveau système part dans un module existant ou un nouveau module, jamais « en vrac ».
+
 ## Synchroniser vers un autre jeu
-1. Comparer les fichiers `VERSION` des deux projets.
-2. Copier le dossier `addons/kit_commun/` du projet de référence (le cloner si besoin).
-3. Relire le `CHANGELOG.md` pour les changements incompatibles et adapter le jeu.
-4. Lancer le jeu et les tests, puis committer « Met à jour le kit commun en x.y.z ».
+1. Comparer les fichiers `VERSION` des deux projets et relire le `CHANGELOG.md`.
+2. Copier seulement les modules utiles avec `scripts/copier_kit_commun.py` de `claude-kit` (skill `installer-kit`) : `lister`, puis `copier <jeu_de_référence> <jeu> <modules…>`, ou `--memes` pour une mise à jour. Sans `modules.json`, le script copie tout le kit.
+3. Adapter le jeu aux changements incompatibles.
+4. Lancer `tools/verifier.sh`, puis committer « Met à jour le kit commun en x.y.z ».
 
 Si une amélioration est faite dans un jeu, la reporter dans le projet de référence avec une nouvelle version.
